@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@layer base {
+	html {
+		@apply bg-zinc-200 text-zinc-800 mx-auto max-w-7xl px-8;
+	}
+}
+
+pre code.hljs,
+pre.hljs,
+code.hljs {
+	background: transparent !important;
+}

@@ -1,0 +1,46 @@
+/* Scope only inside code-editor */
+.code-editor {
+	background: #1e2939; /* VSCode dark */
+	color: #c9d1d9;
+	font-family: "Fira Code", monospace;
+}
+
+/*** Remove editor outline completely ***/
+.code-editor textarea:focus,
+.code-editor pre:focus,
+.code-editor *:focus {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+/* Prism token colors (VSCode Dark+) */
+.code-editor .token.comment {
+	color: #8b949e;
+}
+.code-editor .token.keyword {
+	color: #ff7b72;
+}
+.code-editor .token.string {
+	color: #a5d6ff;
+}
+.code-editor .token.function {
+	color: #d2a8ff;
+}
+.code-editor .token.number {
+	color: #79c0ff;
+}
+.code-editor .token.operator {
+	color: #c9d1d9;
+}
+.code-editor .token.boolean {
+	color: #ff7b72;
+}
+.code-editor .token.class-name {
+	color: #ffa657;
+}
+
+/* Remove background from highlighted text */
+.code-editor pre,
+.code-editor code {
+	background: transparent !important;
+}

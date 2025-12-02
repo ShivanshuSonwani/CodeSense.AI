@@ -2,6 +2,8 @@ import { useState } from "react";
 import ReactMarkdown from "./Components/ReactMarkdown";
 import PrismEditor from "./Components/PrismEditor";
 
+const api = import.meta.env.VITE_API_URL;
+
 function App() {
 	const [review, setReview] = useState("");
 	const [loading, setLoading] = useState(false);
@@ -14,7 +16,7 @@ function App() {
 
 		try {
 			setLoading(true);
-			const res = await fetch("/api/review", {
+			const res = await fetch(`${api}/api/review`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ code }),

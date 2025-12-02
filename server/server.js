@@ -1,11 +1,16 @@
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
+
 import { reviewCode } from "./src/services/genAI.service.js";
 
 dotenv.config();
 
 const app = express();
 
+app.use(cors({
+  origin: process.env.FRONTEND_URL
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {

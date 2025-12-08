@@ -8,10 +8,13 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL
-}));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(
+	cors({
+		origin: process.env.FRONTEND_URL,
+	})
+);
 
 app.get("/", (req, res) => {
 	res.status(200).json({ success: true });
@@ -28,6 +31,7 @@ app.post("/api/review", async (req, res) => {
 		const result = await reviewCode(code);
 
 		if (!result.success) {
+			console.error("Review failed:", result.error);
 			return res.status(500).json({ error: "Review generation failed" });
 		}
 

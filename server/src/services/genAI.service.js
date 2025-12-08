@@ -1,9 +1,9 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const ai = new GoogleGenAI({ apiKey: process.env.GenAI_API_KEY });
+const genAI = new GoogleGenerativeAI(process.env.GenAI_API_KEY);
 
 const SYSTEM_PROMPT = `
 You are a professional code reviewer and senior software engineer.
@@ -34,15 +34,22 @@ Your output MUST include:
 
 export const reviewCode = async (code, language = "auto-detect") => {
 	try {
-		const prompt = `Review the following ${language} code:\n\n\`\`\`${language}\n${code}\n\`\`\``;
-
-		const response = await ai.models.generateContent({
-			model: "gemini-2.0-flash",
-			contents: prompt,
-			config: { systemInstruction: SYSTEM_PROMPT },
+		const model = genAI.getGenerativeModel({
+			model: "gemini-2.5-flash",
+			systemInstruction: SYSTEM_PROMPT,
+			generationConfig: {
+				temperature: 0.4,
+				maxOutputTokens: 2048,
+			},
 		});
 
-		return { success: true, review: response.text };
+		const prompt = `Review the following ${language} code:\n\n\`\`\`${language}\n${code}\n\`\`\``;
+
+		const result = await model.generateContent(prompt);
+		const response = result.response;
+		const reviewText = response.text();
+
+		return { success: true, review: reviewText };
 	} catch (error) {
 		console.error(error);
 		return { success: false, error: error.message };

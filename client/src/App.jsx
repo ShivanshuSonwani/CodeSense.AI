@@ -16,6 +16,11 @@ function App() {
 
 		try {
 			setLoading(true);
+			
+			if (!res.ok) {
+				throw new Error(data.error || "Something went wrong");
+			}
+			
 			const res = await fetch(`${api}/api/review`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
@@ -23,10 +28,6 @@ function App() {
 			});
 
 			const data = await res.json();
-
-			if (!res.ok) {
-				throw new Error(data.error || "Something went wrong");
-			}
 
 			console.log(data.review);
 
@@ -59,3 +60,4 @@ function App() {
 }
 
 export default App;
+
